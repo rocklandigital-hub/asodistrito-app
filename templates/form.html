@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registro ASODISTRITO</title>
+<style>
+body {
+    background-image: url('/static/asodistrito_logo.png');
+    background-size: 300px;
+    background-repeat: no-repeat;
+    background-position: top center;
+    padding-top: 250px;
+    font-family: Arial;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
+</head>
+<body>
+<h2>Registro ASODISTRITO</h2>
+<form method="POST" action="/">
+<label>Documento:</label>
+<input type="text" name="cedula" required>
+<button type="submit">Buscar</button>
+</form>
+{% if nombre %}
+<hr>
+<form method="POST" action="/guardar" onsubmit="guardarFirma()">
+<input type="hidden" name="cedula" value="{{ cedula }}">
+<input type="hidden" name="nombre" value="{{ nombre }}">
+<input type="hidden" name="telefono" value="{{ telefono }}">
+<input type="hidden" name="correo" value="{{ correo }}">
+<input type="hidden" id="firma" name="firma">
+<p><strong>Nombre:</strong> {{ nombre }}</p>
+<p><strong>Teléfono:</strong> {{ telefono }}</p>
+<p><strong>Correo:</strong> {{ correo }}</p>
+<h3>Firma:</h3>
+<canvas id="canvas" width="400" height="150" style="border:1px solid #000;"></canvas><br>
+<button type="button" onclick="signaturePad.clear()">Limpiar</button>
+<button type="submit">Guardar registro</button>
+</form>
+<script>
+var canvas=document.getElementById("canvas");
+var signaturePad=new SignaturePad(canvas);
+function guardarFirma(){
+ document.getElementById("firma").value=signaturePad.toDataURL();
+}
+</script>
+{% endif %}
+</body>
+</html>
